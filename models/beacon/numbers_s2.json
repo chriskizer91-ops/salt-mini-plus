@@ -1,0 +1,33 @@
+{
+ "car": "beacon",
+ "studio": {
+  "triangles": 458134,
+  "triangles_bay_up": 485752,
+  "by_piece": {
+   "body": 198336,
+   "hood": 8800,
+   "hide": 119,
+   "cabin": 53140,
+   "under": 3531,
+   "bay": 27618,
+   "wheel": 45492,
+   "brake": 3060
+  },
+  "build_ms": 6215
+ },
+ "studio2": {
+  "triangles": 903604,
+  "triangles_bay_up": 903604,
+  "by_piece": {
+   "body": 244742,
+   "hood": 11868,
+   "hide": 0,
+   "cabin": 142816,
+   "under": 159628,
+   "bay": 38822,
+   "wheel": 73372,
+   "brake": 3060
+  },
+  "build_ms": 8112
+ }
+}

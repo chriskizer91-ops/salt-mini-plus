@@ -17,7 +17,7 @@ import {makeMats} from './mats.js';
 const K=window.KIT,MAT=K.MAT,SM=K.SM,Q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
 const SHOTS=!!Q.get('shots');
 /* the traffic's cars, in the order Salt Mini Plus has them; a car shows here once its Studio detail is made */
-const ALL=[['stock','SUV'],['pickup','Pickup'],['hatch','Hatch'],['wagon','Wagon'],['ev','EV'],['trail','Trail'],['coupe','Coupe'],['muscle','Muscle'],
+const ALL=[['stock','SUV'],['pickup','Pickup'],['hatch','Hatch'],['beacon','Beacon'],['wagon','Wagon'],['ev','EV'],['trail','Trail'],['coupe','Coupe'],['muscle','Muscle'],
   /* (the game's other builds, and its two cars that traffic doesn't have: Studio and the game's own only) */
   ['sleeper','SUV Sleeper',1],['crawler','SUV Rock & Mud',1],['race','SUV Race',1],['coupeGT','Coupe GT',1],['hatchB','Hatch Group B',1],
   ['wedge','Wedge',1],['wedgeNR','Wedge Night Runner',1],['hyper','Hypercar',1],['hyperTrack','Hypercar Track',1]];
