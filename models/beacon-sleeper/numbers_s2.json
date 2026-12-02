@@ -1,0 +1,33 @@
+{
+ "car": "beaconSleeper",
+ "studio": {
+  "triangles": 458187,
+  "triangles_bay_up": 488381,
+  "by_piece": {
+   "body": 209169,
+   "hood": 8800,
+   "hide": 119,
+   "cabin": 53140,
+   "under": 3463,
+   "bay": 30194,
+   "wheel": 42814,
+   "brake": 3060
+  },
+  "build_ms": 3854
+ },
+ "studio2": {
+  "triangles": 903097,
+  "triangles_bay_up": 903097,
+  "by_piece": {
+   "body": 255575,
+   "hood": 11868,
+   "hide": 0,
+   "cabin": 143268,
+   "under": 169060,
+   "bay": 41622,
+   "wheel": 67366,
+   "brake": 3060
+  },
+  "build_ms": 4845
+ }
+}

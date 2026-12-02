@@ -1,0 +1,47 @@
+{
+ "car": "beaconSleeper",
+ "game": {
+  "triangles": 53079,
+  "draws_game": 7,
+  "texture_mb": 0
+ },
+ "studio": {
+  "triangles": 458187,
+  "triangles_bay": 30194,
+  "by_piece": {
+   "body": 219715,
+   "lamp_head": 9108,
+   "lamp_tail": 19958,
+   "lamp_amber": 10536,
+   "lamp_reverse": 2992,
+   "under": 3463,
+   "hide": 119,
+   "hood": 8800,
+   "bay": 30194,
+   "wheel_fr": 42814,
+   "brake_fr": 3060,
+   "wheel_fl": 42814,
+   "brake_fl": 3060,
+   "wheel_rr": 42814,
+   "brake_rr": 3060,
+   "wheel_rl": 42814,
+   "brake_rl": 3060
+  },
+  "draws_game": 13,
+  "draws_game_traffic": 11,
+  "draws_glb": 85,
+  "draws_glb_traffic": 83,
+  "texture_mb": 0,
+  "glb_mb": 13.8,
+  "data_mb": 9.6
+ },
+ "baked": {
+  "triangles": 52251,
+  "draws_game": 7,
+  "draws_glb": 14,
+  "texture_mb_low": 24.0,
+  "texture_mb_medium": 96.0,
+  "glb_mb": 2.9,
+  "data_mb": 2.4
+ }
+}

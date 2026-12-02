@@ -23,6 +23,20 @@
      top speed         about 195 km/h in fifth; 0-100 km/h in about 9 s
      drag              cdA .62 (Cd .33 on 1.88 m²)
      springs           soft: k 1.0, anti-roll 16 kN·m front, 9 kN·m rear, 8 cm of travel each way; brakes: discs front, drums rear
+
+   THE SLEEPER (build 'beaconSleeper'), proposed, not wired:
+     mass 1,040 kg, 63 % front; track 1.48 / 1.47 m; 195/60R14 performance tyres on the same 14 x 5.5 steel wheels
+     (rolling radius .30 m), mu about 1.12; lowered 3 cm, springs about 1.6 times the Stock's, anti-roll 24 / 16 kN·m
+     engine 1.6 turbo four, about 260 hp at 6,400 rpm, 330 N·m from 3,600, redline 7,400; the same five-speed (3.25, 1.90,
+     1.25, .91, .75) on a 4.06 final drive, front-wheel drive through a helical limited-slip differential (preload 40,
+     lock .35 on power, .15 off); bigger front discs
+   THE DRIFT (build 'beaconDrift'), proposed, not wired:
+     mass 1,060 kg, 52 % front; track 1.58 / 1.60 m; 225/45R15 semi-slick tyres on 15 x 8 wheels, the same front and
+     rear (rolling radius .30 m), mu about 1.25; lowered 5 cm on coil-overs, springs about 2.4 times the Stock's
+     engine a 2.5 turbo straight-six swapped in lengthways, about 420 hp at 6,800 rpm, 500 N·m from 4,200, redline 7,800
+     gearbox a close five-speed (the game's man5: 3.3, 1.94, 1.29, .97, .78), final drive 4.1, REAR-wheel drive through a
+     two-way limited-slip differential (preload 90, lock .6 on and off power; or welded); a hydraulic handbrake on the
+     rear wheels; steering lock about .75 rad (the Stock's about .58); no anti-lock, no traction control
    ===================================================================================== */
 BODIES.beacon={
   L:4.05,ovF:.91,wb:2.54,R0:.305,
@@ -38,16 +52,19 @@ BODIES.beacon={
   G:{cowl:1.26,rf:2.04,rr:3.62,be:3.87,base:.012,inset:.03,tum:.76,crown:.035,cB:3.60,cT:3.33,pillars:[[2.79,0,.032]]},
   dome:[.25,1.1,.007],bumperF:.07,bumperR:9,hood0:.13,lipW:.6,
   Hr:1.42,sh:.972,hip:[.012,.014],oy:.72,doors:2,doorR:2.81,handles:[2.58],fuel:3.52,lift:{z:.6,u:3.87},rails:null,wiperR:3.82,underSpare:0,markers:false,seams:false,
-  chY:-.13,fit:{fdy:-.13,rdy:-.11,exU:2.8,sideZ:.86}
+  chY:-.13,fit:{fdy:-.13,rdy:-.11,exU:2.8,sideZ:.86,ventU:-.2,lipZ:.8}
 };
 /* the face: a long lamp round each corner of the nose (two round lamps behind a clear cover at the front, the cover
    running back along the fender to the indicator in its tip), a slim slot between them, a wide slatted intake in the
    bumper. The lamp is drawn twice, from the front and from the side, the two meeting on the corner. */
-FACES.beacon=K=>{
+function beaconFace(K,o){
   const {decal,ring2,pair,dy}=K,Y=y=>y+dy;
   pair(s=>{
     decal('F',[[s*.395,Y(.60)],[s*.44,Y(.568)],[s*.56,Y(.558)],[s*.66,Y(.56)],[s*.66,Y(.672)],[s*.56,Y(.676)],[s*.45,Y(.668)],[s*.40,Y(.645)]],MM.ALU,.005);
-    for(const [z,r] of [[.47,.036],[.575,.043]]){ring2('F',s*z,Y(.617),r,r+.007,MM.CHROME,.008,16);decal('F',EL2(s*z,Y(.617),r,r,16),MM.HEAD,.009);}
+    for(const [z,r] of [[.47,.036],[.575,.043]]){
+      /* (o.intake: the inner lamp on the right is a round intake: a black mouth in a dark ring) */
+      if(o.intake&&s>0&&z<.5){ring2('F',s*z,Y(.617),r,r+.007,MM.TRIM,.008,16);decal('F',EL2(s*z,Y(.617),r,r,16),MM.MESH,.009);continue;}
+      ring2('F',s*z,Y(.617),r,r+.007,MM.CHROME,.008,16);decal('F',EL2(s*z,Y(.617),r,r,16),MM.HEAD,.009);}
   });
   for(const v of ['SR','SL']){
     decal(v,[[.15,Y(.562)],[.30,Y(.575)],[.40,Y(.61)],[.475,Y(.675)],[.455,Y(.705)],[.40,Y(.708)],[.28,Y(.69)],[.15,Y(.668)]],MM.ALU,.005);
@@ -55,8 +72,12 @@ FACES.beacon=K=>{
   decal('F',RR2(-.30,.30,Y(.563),Y(.618),.02),MM.TRIM,.004);
   for(let k=0;k<2;k++){const y=.573+k*.019;decal('F',RR2(-.28,.28,Y(y),Y(y+.01),.003),MM.MESH,.007);}
   decal('F',RR2(-.56,.56,Y(.285),Y(.395),.025),MM.TRIM,.004);
-  for(let k=0;k<3;k++){const y=.30+k*.03;decal('F',RR2(-.54,.54,Y(y),Y(y+.016),.004),MM.MESH,.007);}
-};
+  /* (o.ic: an intercooler behind the bumper's opening: 1 seen between the slats, 2 filling the opening) */
+  if(o.ic){decal('F',RR2(-.5,.5,Y(.297),Y(.383),.006),V(lin('#9a9da2'),MAT.METAL),.006);
+    for(let k=0;k<9;k++)decal('F',RR2(-.49,.49,Y(.301+k*.0092),Y(.3045+k*.0092),.001),V([.02,.02,.022],MAT.COL),.0075);}
+  if(o.ic!==2)for(let k=0;k<3;k++){const y=.30+k*.03;decal('F',RR2(-.54,.54,Y(y),Y(y+.016),.004),o.ic?MM.TRIM:MM.MESH,.009);}
+}
+FACES.beacon=K=>beaconFace(K,{});FACES.beaconSleeper=K=>beaconFace(K,{intake:1,ic:1});FACES.beaconDrift=K=>beaconFace(K,{ic:2});
 /* the tail: a tall lamp up each corner, wrapping onto the side (red, an amber band, a white reversing block low
    down), the plate on the hatch between them */
 TAILS.beacon=K=>{
@@ -82,6 +103,18 @@ EXTRAS.beaconPillar=K=>{const {D,G,decal,secKeys}=K;
   for(let k=0;k<n;k++){const ya=yb+.004+(y1-yb-.004)*k/n,yc=yb+.004+(y1-yb-.004)*(k+1)/n;
     decal('S',[[at(ya)-.075,ya],[at(ya)+.001,ya],[at(yc)+.001,yc],[at(yc)-.075,yc]],MM.TRIM,.003,.12);
     decal('S',[[at(ya)+.001,ya],[at(ya)+.085,ya],[at(yc)+.085,yc],[at(yc)+.001,yc]],MM.PAINT,.0046,.12);}};
+/* the Drift's slash: a cream blade from the door's foot up across the rear quarter, widening as it goes */
+EXTRAS.beaconSlash=K=>{const {D,decal}=K,Y=y=>y+D.dy,C=V(lin(D.look.slash||'#e9dfc6'),MAT.COL),n=8,A=[2.66,.585],B=[3.86,.9];
+  for(let k=0;k<n;k++){const t0=k/n,t1=(k+1)/n,P=t=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t],w=t=>.012+.085*t*t,p=P(t0),q=P(t1);
+    decal('S',[[p[0],Y(p[1]-w(t0)/2)],[q[0],Y(q[1]-w(t1)/2)],[q[0],Y(q[1]+w(t1)/2)],[p[0],Y(p[1]+w(t0)/2)]],C,.0036,.12);}};
+/* the Drift's wing: a black aerofoil across the hatch's top edge on two raked stays, an endplate each end, a lip along
+   its trailing edge; and its tow strap: a red loop out of the front bumper on the right */
+EXTRAS.beaconWing=K=>{const {D,G,X,pm,topY,pair}=K,m=MM.BLACK,uw=G.rr+.05,x=X(uw),yw=topY(G.rr-.1,0)+.15,hw=.66,c=.23;
+  wing(pm,x,yw,hw,c,.024,.16,m,true);obox(pm,[x-c,yw+.045,0],[1,0,0],[0,1,0],[0,0,1],[.003,.014,hw],m);
+  pair(s=>{plateXY(pm,[[x+.03,yw-.07],[x+.02,yw+.06],[x-c-.03,yw+.1],[x-c-.05,yw-.07]],s*(hw+.005),.008,m);
+    plateXY(pm,[[X(G.rr-.16),topY(G.rr-.16,.38)-.006],[X(G.rr-.02),topY(G.rr-.02,.38)-.006],[x-c*.72,yw-.014],[x-c*.3,yw-.014]],s*.38,.012,m);});};
+EXTRAS.beaconTow=K=>{const {D,X,pm,uFront}=K,y=.47+D.dy,z=.36,xr=X(uFront(z,y)),R=V(lin('#d02020'),MAT.FABRIC);
+  tubeAB(pm,[xr-.01,y,z],[xr+.08,y-.05,z],.013,6,R);obox(pm,[xr+.08,y-.05,z],[1,0,0],[0,1,0],[0,0,1],[.012,.034,.006],R);};
 /* (with the game's cars, after the hatch) */
 {const at=CARS.findIndex(c=>c[0]==='hatch');CARS.splice(at<0?CARS.length:at+1,0,['beacon','Beacon']);}
 BUILDS.push(
@@ -89,8 +122,23 @@ BUILDS.push(
     blurb:'A mid-1990s three-door economy hatch: teal paint, grey bumpers and rub strips, silver covers on 14-inch steel wheels, twin round lamps behind clear covers. A 1.6 twin-cam four across the nose, a five-speed and front-wheel drive.',
     paint:'#1f7d76',paint2:'#d8d4c6',rim:'#c3c6cb',cal:'#3a3a3e',clad:'#2b2c2f',dirt:0,liv:0,
     look:{body:'beacon',lift:0,track:1.47,trackR:1.46,archR:.36,archN:2.2,tyre:{R:.305,W:.185,rim:14,tyre:'hwy',style:'cap',brake:'stock'},
-      face:'beacon',tail:'beacon',roof:'none',exhaust:'single',susp:'ifs',extras:['beaconStrip','beaconPillar'],mirrorCap:MM.TRIM,handles:MM.TRIM,tintR:MM.GLL},
+      face:'beacon',tail:'beacon',roof:'none',exhaust:'single',susp:'ifs',extras:['beaconStrip','beaconPillar'],mirror:'race',handles:MM.TRIM,tintR:MM.GLL},
     specs:[['Ride','Factory'],['Tyres','185/70R14 all-season'],['Wheels','14 in steel, silver covers'],['Engine','1.6 twin-cam four, FWD']]}
+);
+BUILDS.push(
+  {id:'beaconSleeper',car:'beacon',name:'Sleeper',tag:'Looks like the school run',
+    blurb:'Still the teal three-door: the covers are gone for dark red steel wheels with small caps, it sits a little lower, one lamp is an intake, and there is an intercooler behind the bumper. A 1.6 turbo, a limited-slip differential and stickier tyres.',
+    paint:'#1f7d76',paint2:'#d8d4c6',rim:'#5a1418',cal:'#3a3a3e',clad:'#2b2c2f',dirt:0,liv:0,
+    look:{body:'beacon',lift:-.03,track:1.48,trackR:1.47,archR:.36,archN:2.2,tyre:{R:.30,W:.195,rim:14,tyre:'perf',style:'steel',brake:'big'},
+      face:'beaconSleeper',tail:'beacon',roof:'none',exhaust:'single',susp:'ifs',extras:['beaconStrip','beaconPillar'],mirror:'race',handles:MM.TRIM,tintR:MM.GLL},
+    specs:[['Ride','Lowered 3 cm'],['Tyres','195/60R14 performance'],['Wheels','14 in steel, dark red'],['Engine','1.6 turbo four, FWD']]},
+  {id:'beaconDrift',car:'beacon',name:'Drift',tag:'Sideways is the short way round',
+    blurb:'The three-door turned round: a turbo straight-six set lengthways driving the rear wheels, bolted wide arches, a splitter, a wing over the hatch, the intercooler filling the bumper, deep five-spokes over red calipers, a cage, two buckets and a hydraulic handbrake. Red, with a cream slash down each flank.',
+    paint:'#c0241c',paint2:'#e9dfc6',rim:'#2a2b2e',cal:'#c8241c',clad:'#232427',dirt:0,liv:0,
+    look:{body:'beacon',lift:-.05,track:1.58,trackR:1.60,archR:.37,archN:2.2,tyre:{R:.30,W:.225,rim:15,tyre:'perf',style:'five',brake:'big'},
+      face:'beaconDrift',tail:'beacon',flares:{w:.085,out:.075,bolts:1,a0:-.03,a1:1.03},roof:'none',exhaust:'single',susp:'ifs',
+      front:'lip',lipLine:false,rear:'diffuser',hood:'vents',extras:['beaconStrip','beaconPillar','beaconSlash','skirts','beaconWing','beaconTow'],mirror:'race',handles:MM.TRIM,tintR:MM.GLL,noFuel:1},
+    specs:[['Ride','Lowered 5 cm, coil-overs'],['Tyres','225/45R15 semi-slick'],['Wheels','15 in deep five-spoke'],['Engine','2.5 turbo six, RWD']]}
 );
 /* ---------- the engine: what the bay builder and the engine's spec read ---------- */
 DE_ENGINES.i16={layout:'I4',disp:1.6,redline:7200,idle:850,tq:146,cP:.68,cW:.46,cA:.5,Ie:.09,crackle:.1,limiter:'soft'};
@@ -98,3 +146,11 @@ BAYLOOK.i16={block:'#85888d',cover:'#1b1c1e'};
 DE_GEARS.man5b=[3.25,1.90,1.25,.91,.75];DE_SHIFT.man5b=.3;
 ENGINE_OF.beacon={desc:'The factory 1.6 twin-cam four, mounted across the nose, a five-speed manual and 4.25 gears, driving the front wheels.',
   engine:'i16',mount:'trans',power:'none',intake:0,exhaust:'stock',cam:0,tune:0,nos:0,trans:'man5b',axle:4.25,mass:1010,cdA:.62,mu:1.0,drv:'FWD'};
+/* the Sleeper's and the Drift's */
+DE_ENGINES.i16t={layout:'I4',disp:1.6,redline:7400,idle:900,tq:330,cP:.6,cW:.48,cA:.45,Ie:.1,fi:'turbo',boost:1.1,tsize:1,bov:'valve',crackle:.3,limiter:'hard'};
+DE_ENGINES.i25t={layout:'I6',disp:2.5,redline:7800,idle:950,tq:500,cP:.62,cW:.5,cA:.5,Ie:.16,fi:'turbo',boost:1.2,tsize:2,bov:'flutter',crackle:.6,limiter:'hard'};
+BAYLOOK.i16t={block:'#85888d',cover:'#1b1c1e'};BAYLOOK.i25t={block:'#2b2c2f',cover:'#b0201c'};
+ENGINE_OF.beaconSleeper={desc:'The 1.6 with a turbo and an intercooler behind the bumper, a cold-air intake through the lamp, a tune, a five-speed and a limited-slip differential, driving the front wheels.',
+  engine:'i16t',mount:'trans',power:'none',intake:1,exhaust:'catback',cam:0,tune:1,nos:0,trans:'man5b',axle:4.06,mass:1040,cdA:.62,mu:1.12,drv:'FWD'};
+ENGINE_OF.beaconDrift={desc:'A 2.5 turbo straight-six swapped in lengthways, a big intercooler, a straight-through exhaust and a race tune. A close five-speed and a two-way limited-slip differential, driving the rear wheels.',
+  engine:'i25t',power:'none',intake:2,exhaust:'straight',cam:1,tune:2,nos:0,trans:'man5',axle:4.1,mass:1060,cdA:.7,mu:1.25,drv:'RWD'};

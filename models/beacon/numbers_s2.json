@@ -13,7 +13,7 @@
    "wheel": 45492,
    "brake": 3060
   },
-  "build_ms": 6215
+  "build_ms": 4193
  },
  "studio2": {
   "triangles": 903604,
@@ -28,6 +28,6 @@
    "wheel": 73372,
    "brake": 3060
   },
-  "build_ms": 8112
+  "build_ms": 4850
  }
 }

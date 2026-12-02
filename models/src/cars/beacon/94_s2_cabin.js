@@ -12,8 +12,9 @@
      footwells and the boot, the parcel shelf's speakers, the pedals' rubbers.
    ===================================================================================== */
 function bcCabin2(out,car,o={}){
-  const K=HDK,D=K.D,G=D.G,X=K.X,dy=D.dy,pil=G.pillars.map(p=>p[0]),RC=false;
+  const K=HDK,D=K.D,G=D.G,X=K.X,dy=D.dy,pil=G.pillars.map(p=>p[0]),RC=!!o.rally;
   const O=bcCabinOpt(),col=O.col;Object.assign(O,{toe:BC_FLOOR.toe,tunnel:BC_FLOOR.tunnel,tunnelW:BC_FLOOR.tunnelW,tunnelEnd:BC_FLOOR.tunnelEnd,rearRise:BC_FLOOR.rise});
+  if(RC)Object.assign(O,{rear:'none',back:'none',noBelts:1,bolster:2,seatY:.2,col:Object.assign({},O.col,{carpet:o.floor||'#8f1d17',head:'#2a2b2d'})});
   hdCabinGen(out,car,O);
   const yF=O.floorY,cy=(u,z)=>bcCarpet(u,z,dy),zw=u=>K.sideZ(u,Math.min(D.belt(u)-.1,yF+.42))-.05,uHF=O.seatF,uHR=O.seatR,
     CHAR=SV(lin(col.dash),SM.DASH),CHARV=SV(lin(col.vinyl),SM.VINYL),CARP=SV(lin(col.carpet),SM.CARPET),SAT=HC.SATIN,BLK=SV([.012,.012,.013],SM.DASH),
@@ -49,7 +50,7 @@ function bcCabin2(out,car,o={}){
   hdPart(out,mb=>{const u=G.be-.2,z=-(zw(u)-.012),y=D.belt(u)-.1;hdRBox(mb,[X(u),y,z],[.035,.013,.005],.004,SMC('#e8e6df',SM.PLASTIC),2);},35);
   /* ---------- a pull strap on each door's card ---------- */
   for(const s of [1,-1])hdPart(out,mb=>{const u=G.cowl+.62,y=D.belt(u)-.11,z=s*(K.sideZ(u,y)-.075);hdRBox(mb,[X(u),y,z],[.07,.012,.004],.004,RC?SMC('#c41e1a',SM.CLOTH):CHARV,2);for(const du of [-.06,.06])cpHex(mb,[X(u+du),y,z-s*.004],[0,0,-s],.005,.004);},35);
-  bcCabinMore(out,car,{});
+  bcCabinMore(out,car,{rally:RC,seatY:O.seatY});
   return {yF,cy,zw,uHF,uHR,CHAR,BLK,SAT,PNT};
 }
 /* the Beacon's own finish: the seats' cloth panels sewn in ribs (the front seats' cushions and backs, the bench's), the
@@ -63,7 +64,8 @@ function bcCabinMore(out,car,c){
       for(let i=0;i<56;i++){const m=i>=26&&i<30?ACC:INS;for(let j=0;j<nz;j++)mb.quad(rows[i][j],rows[i][j+1],rows[i+1][j+1],rows[i+1][j],m[0],0,m[2]);}},50,null,M);
     hdPart(out,mb=>{const rows=[];for(let i=0;i<=64;i++){const y=.1+.5*i/64,row=[];for(let j=0;j<=nz;j++){const z=-hz+2*hz*j/nz,e=sm01(Math.min(i,64-i)/3)*sm01(Math.min(j,nz-j)/3);row.push([.0305+e*(.002+rib(y,.033)),y,z]);}rows.push(row);}
       for(let i=0;i<64;i++){const m=i>=44&&i<48?ACC:INS;for(let j=0;j<nz;j++)mb.quad(rows[i][j],rows[i+1][j],rows[i+1][j+1],rows[i][j+1],m[0],0,m[2]);}},50,null,Mb);};
-  for(const s of [1,-1])panels([X(O.seatF),yF+O.seatY,s*O.seatZ],O.seatW,.3,36);
+  for(const s of [1,-1])panels([X(O.seatF),yF+(c.seatY!=null?c.seatY:O.seatY),s*O.seatZ],O.seatW,.3,36);
+  if(c.rally)return;
   panels([X(O.seatR),yF+O.seatY-.03,0],O.rearW,.2,96);
   /* the mats: front and rear, each ribbed across with a raised edge, lying on the carpet */
   for(const [u0,u1,zc,hw] of [[G.cowl+.36,G.cowl+.8,.36,.2],[G.cowl+.36,G.cowl+.8,-.36,.2],[O.seatF+.14,BC_FLOOR.rise[0]-.03,.36,.2],[O.seatF+.14,BC_FLOOR.rise[0]-.03,-.36,.2]])

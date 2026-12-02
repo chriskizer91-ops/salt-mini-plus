@@ -19,7 +19,7 @@ const SHOTS=!!Q.get('shots');
 /* the traffic's cars, in the order Salt Mini Plus has them; a car shows here once its Studio detail is made */
 const ALL=[['stock','SUV'],['pickup','Pickup'],['hatch','Hatch'],['beacon','Beacon'],['wagon','Wagon'],['ev','EV'],['trail','Trail'],['coupe','Coupe'],['muscle','Muscle'],
   /* (the game's other builds, and its two cars that traffic doesn't have: Studio and the game's own only) */
-  ['sleeper','SUV Sleeper',1],['crawler','SUV Rock & Mud',1],['race','SUV Race',1],['coupeGT','Coupe GT',1],['hatchB','Hatch Group B',1],
+  ['sleeper','SUV Sleeper',1],['crawler','SUV Rock & Mud',1],['race','SUV Race',1],['coupeGT','Coupe GT',1],['hatchB','Hatch Group B',1],['beaconSleeper','Beacon Sleeper'],['beaconDrift','Beacon Drift'],
   ['wedge','Wedge',1],['wedgeNR','Wedge Night Runner',1],['hyper','Hypercar',1],['hyperTrack','Hypercar Track',1]];
 const READY=ALL.filter(([id])=>id==='stock'||K.HD_CARS[id]);
 /* the traffic's paints (cargames rlcwo2rnf-traffic/src/60_traffic.js TRF_PAINT) */

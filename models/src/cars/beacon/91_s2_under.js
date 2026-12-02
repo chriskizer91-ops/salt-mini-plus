@@ -20,7 +20,9 @@
      a coil spring on each arm up into the body's seat, a damper behind each wheel.
    o: the build's choices: spring and damper (their colours), exhaust 'straight' (a pipe in place of the middle box),
    pipe (the exhaust's radius), noRear (the rear beam, springs and dampers left to the build: a rear-drive conversion
-   builds its own axle), noShafts (the same for the front's drive shafts), noExhaust.
+   builds its own axle), noShafts (the same for the front's drive shafts), noExhaust, noEngine (the sump and gearbox
+   from below: an engine turned lengthways is its build's), panel (a flat aluminium panel under the middle of the
+   floor), noTank (the tank and the spare's well: a build with a fuel cell), brace (a cross brace from the subframe back to the legs), tipK (a bigger tailpipe).
    ===================================================================================== */
 function bcUnder2(car,o={}){
   const K=HDK,D=K.D,X=K.X,lk=D.look,L=D.L,LY=bcLay(car,o),dy=LY.dy,yb=LY.yb,U=new MB(),G=D.G;
@@ -55,8 +57,8 @@ function bcUnder2(car,o={}){
   part(mb=>{for(const [u,z] of [[1.46,.56],[1.8,.1],[2.1,.42],[2.68,.56],[3.2,.3],[3.58,.2]])for(const s of [1,-1]){const c=Pt(u,pan(u,s*z)-.001,s*z);hdCyl(mb,c,V3.add(c,[0,-.005,0]),.02,.018,18,RB);}},30);
   part(mb=>{for(const u of [2.1,2.69,3.28]){const pts=[];for(let k=0;k<=40;k++){const z=-.66+1.32*k/40;if(Math.abs(z)<zE(u)-.02)pts.push(Pt(u,pan(u,z)-.002,z));}hdTube(mb,pts,.005,5,SMC('#9a9589',SM.BEDLINER),false,true);}},40);
   /* the spare's well in the boot's floor, left of the silencer, its plug */
-  part(mb=>{hdRev(mb,[[.27,0],[.262,.02],[.24,.05],[.2,.062],[.05,.066],[0,.066]],48,COAT);},35,null,M4.mul(M4T(X(3.66),pan(3.66,-.14)-.002,-.14),M4RX(PI/2)));
-  part(mb=>{const c=Pt(3.66,pan(3.66,-.14)-.07,-.14);hdCyl(mb,c,V3.add(c,[0,-.005,0]),.03,.028,20,RB);},30);
+  if(!o.noTank)part(mb=>{hdRev(mb,[[.27,0],[.262,.02],[.24,.05],[.2,.062],[.05,.066],[0,.066]],48,COAT);},35,null,M4.mul(M4T(X(3.66),pan(3.66,-.14)-.002,-.14),M4RX(PI/2)));
+  if(!o.noTank)part(mb=>{const c=Pt(3.66,pan(3.66,-.14)-.07,-.14);hdCyl(mb,c,V3.add(c,[0,-.005,0]),.03,.028,20,RB);},30);
 
   /* ================= the legs and the cross members ================= */
   const RZ=.48,RW=.032,legY=u=>u<1.05?yb(.37):u<1.42?lerp(yb(.37),flat(1.42,RZ)-.026,sm01((u-1.05)/.37)):u<2.92?flat(u,RZ)-.026:u<3.14?lerp(flat(2.92,RZ)-.026,yb(.42),sm01((u-2.92)/.22)):yb(.42),
@@ -108,7 +110,7 @@ function bcUnder2(car,o={}){
     for(const s of [1,-1]){const a=Pt(u,y,s*.3),b=Pt(u-.02,y-.01,s*.44),c=Pt(uFa+.12,.31+(R-.305),s*(tw-.13));cpBoot(U,a,b,.03,.016,7,HOSE);part(mb=>{hdCyl(mb,b,c,.008,.008,10,STEEL);ball(mb,c,.017,10,FORGE);cpHex(mb,V3.lerp(b,c,.75),V3.sub(c,b),.011,.014);},30);}}
 
   /* ================= the engine and the gearbox from below ================= */
-  {const yC=LY.yC,uc=LY.uc,z0=LY.zc-LY.hx,z1=LY.zc+LY.hx,ys=yC-.2;
+  if(!o.noEngine){const yC=LY.yC,uc=LY.uc,z0=LY.zc-LY.hx,z1=LY.zc+LY.hx,ys=yC-.2;
     /* the sump: a pressed pan with a deeper well at the back, its flange and bolts, the drain plug */
     part(mb=>{const c=Pt(uc,yC-.165,(z0+z1)/2+.03);hdRBox(mb,c,[.158,.04,LY.hx-.04],.02,ALU,4);hdRBox(mb,V3.add(c,[-.03,-.04,.05]),[.075,.03,LY.hx-.13],.022,ALU,4);for(let k=-3;k<=3;k++)hdRBox(mb,V3.add(c,[-.03,-.071,.05+k*.03]),[.07,.003,.004],.002,ALU,1);
       hdRBox(mb,V3.add(c,[0,.039,0]),[.168,.004,LY.hx-.03],.003,SMC('#3c3d40',SM.ENGINE),1);for(let k=0;k<7;k++)for(const e of [-1,1])cpHex(mb,V3.add(c,[e*.162,.035,-(LY.hx-.06)+k*(2*LY.hx-.12)/6]),[0,-1,0],.006,.004);
@@ -152,14 +154,20 @@ function bcUnder2(car,o={}){
       /* the dimpled shield on the boot's floor over it */
       part(mb=>{const rows=[];for(let u=mu0-.04;u<=mu1+.04;u+=.006){const row=[];for(let k=0;k<=56;k++){const z=mz0-.03+(mz1-mz0+.06)*k/56;row.push(Pt(u,Math.min(pan(u,z)-.008,yb(.4))-.0022*Math.abs(Math.sin(u*PI/.024)*Math.sin(z*PI/.024)),z));}rows.push(row);}hdLoft(mb,rows,SHIELD,false,true);},30);
       const a=Pt(st[0],st[1],st[2]),bw=V3.add(a,[-.12,0,0]);TUBE([Pt(mu1-.01,my-.01,mz1-.07),Pt(mu1+.03,st[1]-.004,st[2]-.03),[a[0]+.02,a[1],a[2]]],.02);
-      cpRev(U,V3.add(a,[.03,0,0]),bw,[[.018,0],[.026,.012],[.03,.02],[.03,.146],[.0275,.15],[.025,.146],[.025,.03]],MM.CHROME,32,40);
-      cpRev(U,V3.add(bw,[.05,0,0]),V3.add(bw,[.004,0,0]),[[0,0],[.023,0],[.023,.046]],SMC('#151515',SM.CAST),20,40);D.tips.push({p:bw,d:[-1,0,0],r:.03});
+      {const k=o.tipK||1;cpRev(U,V3.add(a,[.03,0,0]),bw,[[.018,0],[.026*k,.012],[.03*k,.02],[.03*k,.146],[.0275*k,.15],[.025*k,.146],[.025*k,.03]],MM.CHROME,32,40);
+      cpRev(U,V3.add(bw,[.05,0,0]),V3.add(bw,[.004,0,0]),[[0,0],[.023*k,0],[.023*k,.046]],SMC('#151515',SM.CAST),20,40);D.tips.push({p:bw,d:[-1,0,0],r:.03*k});}
       /* the hangers */
       for(const [u,z,y] of [[1.95,.22,ys],[2.62,.24,ys],[uRa+.04,.34,yb(.23)],[mu0+.04,mz0+.02,my+.05],[mu1-.04,mz1-.02,my+.05]])part(mb=>{const c=Pt(u,y,z),t=V3.add(c,[0,.045,0]);hdCyl(mb,c,t,.005,.005,8,STEEL);
         hdCyl(mb,V3.add(t,[-.014,0,0]),V3.add(t,[.014,0,0]),.017,.017,14,RB);hdRBox(mb,V3.add(t,[0,.02,0]),[.02,.004,.02],.003,STEEL,1);},30);}}
 
+  /* ================= a build's own: the flat panel under the floor, the brace behind the subframe ================= */
+  if(o.panel)part(mb=>{const AL=SMC('#b4b7bb',SM.BRUSH),u0=1.96,u1=2.7,y=yb(.2),rows=[];for(let u=u0;u<=u1+1e-6;u+=.01){const row=[];for(let k=0;k<=60;k++){const z=-.3+.36*k/60;const e=sm01((u-u0)/.03)*sm01((u1-u)/.03)*sm01((z+.3)/.03)*sm01((.06-z)/.03);row.push(Pt(u,y+.012*(1-e)-.004*e*Math.max(0,Math.sin(z*TAU/.09)),z));}rows.push(row);}hdLoft(mb,rows,AL,false,true);
+    for(const u of [u0+.03,(u0+u1)/2,u1-.03])for(const z of [-.28,.04])cpHex(mb,Pt(u,y-.001,z),[0,-1,0],.008,.005);},35);
+  if(o.brace)part(mb=>{for(const s of [1,-1]){const a=Pt(sf1,sfy-.012,s*.3),b=Pt(1.66,flat(1.66,-s*.44)-.03,-s*.44);hdSweep(mb,[a,V3.lerp(a,b,.5),b],[[-.022,-.005],[.022,-.005],[.022,.005],[-.022,.005]],SMC(o.braceCol||'#2a2b2e',SM.PAINTED),[0,1,0],true,true);cpHex(mb,V3.add(b,[0,-.006,0]),[0,-1,0],.011,.007);}
+    cpHex(mb,Pt((sf1+1.66)/2,sfy-.03,0),[0,-1,0],.013,.008);},35);
+
   /* ================= the tank ================= */
-  {const t0=2.76,t1=3.04,zl=-.47,zr=.08,top=flat(2.9,-.2)-.008,bot=yb(.185);
+  if(!o.noTank){const t0=2.76,t1=3.04,zl=-.47,zr=.08,top=flat(2.9,-.2)-.008,bot=yb(.185);
     part(mb=>{hdRBox(mb,Pt((t0+t1)/2,(top+bot)/2,(zl+zr)/2),[(t1-t0)/2,(top-bot)/2,(zr-zl)/2],.035,TANK,5);
       for(let k=-5;k<=5;k++)hdRBox(mb,Pt((t0+t1)/2,bot-.002,(zl+zr)/2+k*.045),[.1,.003,.007],.002,TANK,1);
       hdCyl(mb,Pt(t0+.09,bot+.004,-.1),Pt(t0+.09,bot-.006,-.1),.05,.048,28,TANK);for(let k=0;k<6;k++){const a=k/6*TAU;cpHex(mb,Pt(t0+.09+Math.cos(a)*.04,bot-.006,-.1+Math.sin(a)*.04),[0,-1,0],.005,.003);}},35);

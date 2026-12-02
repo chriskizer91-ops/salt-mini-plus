@@ -1,7 +1,7 @@
 {
  "car": "beacon",
  "game": {
-  "triangles": 49227,
+  "triangles": 48707,
   "draws_game": 7,
   "texture_mb": 0
  },
@@ -36,12 +36,12 @@
   "data_mb": 9.0
  },
  "baked": {
-  "triangles": 48879,
+  "triangles": 48423,
   "draws_game": 7,
   "draws_glb": 14,
   "texture_mb_low": 24.0,
   "texture_mb_medium": 96.0,
   "glb_mb": 2.7,
-  "data_mb": 2.4
+  "data_mb": 2.3
  }
 }

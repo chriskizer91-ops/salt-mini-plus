@@ -7,18 +7,21 @@
    The Sleeper and the Drift car will be two more entries here on the same body (as the Hatch's Group B is): each
    calls these same pieces with its own choices (o) and adds its bolt-ons.
    ===================================================================================== */
+/* the Studio build itself, for the Beacon's other builds to call with their own choices (o.wheel, o.face, o.tail,
+   o.engine: 81, 82, 83, 87) */
+function bc1Build(out,o={}){
+  const lk=out.b.look;
+  const W=bcWheel(lk.tyre,o.wheel||{});out.wheel=out.wheelR=W.spin;out.brake=out.brakeR=W.fixed;
+  {const ar=new MB();hdArches(ar,out);out.hd.arches=ar;}
+  {const f=new MB();bcFace(f,out,o.face||{});out.hd.face=f;}
+  {const t=new MB();bcTail(t,out,o.tail||{});out.hd.tail=t;}
+  {const c=new MB();bcCabin(c,out);out.hd.cabin=c;}
+  {const t=new MB();bcMirrors(t,out);hdHandles(t,out);hdWipers(t,out,{rear:1,blades:[[-.6,.04,-.47],[.0,.6,.1]]});hdFuel(t,out);bcStrip(t,out);bcShuts(t,out);out.hd.trim=t;}
+  out.bay=bcBay(out,o.engine);
+  out.under=hdUnder(out);
+}
 HD_CARS.beacon={
   skip:{FACES:['beacon'],TAILS:['beacon'],EXTRAS:['beaconStrip']},
-  build(out){
-    const lk=out.b.look;
-    const W=bcWheel(lk.tyre);out.wheel=out.wheelR=W.spin;out.brake=out.brakeR=W.fixed;
-    {const ar=new MB();hdArches(ar,out);out.hd.arches=ar;}
-    {const f=new MB();bcFace(f,out);out.hd.face=f;}
-    {const t=new MB();bcTail(t,out);out.hd.tail=t;}
-    {const c=new MB();bcCabin(c,out);out.hd.cabin=c;}
-    {const t=new MB();bcMirrors(t,out);hdHandles(t,out);hdWipers(t,out,{rear:1,blades:[[-.6,.04,-.47],[.0,.6,.1]]});hdFuel(t,out);bcStrip(t,out);bcShuts(t,out);out.hd.trim=t;}
-    out.bay=bcBay(out);
-    out.under=hdUnder(out);
-  },
+  build(out){bc1Build(out,{});},
   views:{cabin:D=>{const G=D.G,u=G.pillars[0][0]-.15;return {p:[D.X(u),D.belt(u)+.5,1.6],t:[D.X(G.cowl+.4),D.belt(u)-.2,-.3]};}}
 };
